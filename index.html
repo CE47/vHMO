@@ -1,0 +1,2143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Maintenance HMO System - Technical Documentation</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --light-bg: #f8f9fa;
+            --dark-bg: #2c3e50;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .sidebar {
+            background: var(--light-bg);
+            border-right: 1px solid #dee2e6;
+            height: calc(100vh - 76px);
+            overflow-y: auto;
+            position: sticky;
+            top: 76px;
+        }
+
+        .sidebar .nav-link {
+            color: #495057;
+            padding: 0.75rem 1rem;
+            border-radius: 0.375rem;
+            margin: 0.25rem 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            background-color: var(--secondary-color);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .main-content {
+            padding: 2rem;
+            background: white;
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            border: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-bottom: 1.5rem;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-bottom: none;
+        }
+
+        .code-block {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 0.375rem;
+            padding: 1rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+
+        .api-endpoint {
+            background: #e8f4fd;
+            border-left: 4px solid var(--secondary-color);
+            padding: 0.75rem;
+            margin: 0.5rem 0;
+            border-radius: 0.25rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .api-endpoint:hover {
+            background: #d1ecf1;
+            transform: translateX(5px);
+        }
+
+        .api-method {
+            font-weight: bold;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            margin-right: 0.5rem;
+        }
+
+        .method-get { background: #28a745; color: white; }
+        .method-post { background: #007bff; color: white; }
+        .method-put { background: #ffc107; color: black; }
+        .method-delete { background: #dc3545; color: white; }
+
+        .workflow-step {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .workflow-step:hover {
+            border-color: var(--secondary-color);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .workflow-step::before {
+            content: attr(data-step);
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: var(--secondary-color);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-weight: bold;
+            font-size: 0.875rem;
+        }
+
+        .table-schema {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 0.375rem;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .table-name {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .column-list {
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+            line-height: 1.4;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 3rem 0 2rem;
+            margin-top: 4rem;
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .badge-custom {
+            background: var(--secondary-color);
+            color: white;
+            padding: 0.375rem 0.75rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+        }
+
+        .stats-card {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin: 1rem 0;
+        }
+
+        .stats-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+        .relationship-tree {
+            font-family: 'Courier New', monospace;
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 0.375rem;
+            border: 1px solid #dee2e6;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="#overview">
+                <i class="bi bi-car-front me-2"></i>Car Maintenance HMO System
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#overview">Overview</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#modules">API Modules</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#workflows">User Workflows</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#setup">Setup Guide</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#database">Database</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold mb-4">Car Maintenance HMO System</h1>
+                    <p class="lead mb-4">Comprehensive Flask-based web application for managing vehicle maintenance HMO services with complete customer lifecycle management, payment processing, and service tracking.</p>
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <div class="stats-card">
+                                <div class="stats-number">26</div>
+                                <div>API Modules</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stats-card">
+                                <div class="stats-number">29</div>
+                                <div>Database Tables</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stats-card">
+                                <div class="stats-number">100+</div>
+                                <div>API Endpoints</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stats-card">
+                                <div class="stats-number">3</div>
+                                <div>User Types</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <i class="bi bi-diagram-3 display-1"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar Navigation -->
+            <div class="col-lg-3 col-xl-2">
+                <div class="sidebar">
+                    <nav class="nav flex-column py-3">
+                        <a class="nav-link active" href="#overview">
+                            <i class="bi bi-house me-2"></i>System Overview
+                        </a>
+                        <a class="nav-link" href="#modules">
+                            <i class="bi bi-code-square me-2"></i>API Modules
+                        </a>
+                        <a class="nav-link" href="#workflows">
+                            <i class="bi bi-diagram-3 me-2"></i>User Workflows
+                        </a>
+                        <a class="nav-link" href="#setup">
+                            <i class="bi bi-gear me-2"></i>Setup Guide
+                        </a>
+                        <a class="nav-link" href="#database">
+                            <i class="bi bi-database me-2"></i>Database Schema
+                        </a>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-lg-9 col-xl-10">
+                <div class="main-content">
+                <!-- System Overview -->
+                <section id="overview" class="mb-5">
+                    <h2 class="section-title">System Overview</h2>
+                    
+                    <div class="row g-4">
+                        <div class="col-md-8">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Core Features</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <ul class="list-unstyled">
+                                                <li><i class="bi bi-check-circle text-success me-2"></i>Customer HMO Enrollment</li>
+                                                <li><i class="bi bi-check-circle text-success me-2"></i>Vehicle Management</li>
+                                                <li><i class="bi bi-check-circle text-success me-2"></i>Service Scheduling</li>
+                                                <li><i class="bi bi-check-circle text-success me-2"></i>Payment Processing</li>
+                                                <li><i class="bi bi-check-circle text-success me-2"></i>Work Order Management</li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <ul class="list-unstyled">
+                                                <li><i class="bi bi-check-circle text-success me-2"></i>Vehicle Inspections</li>
+                                                <li><i class="bi bi-check-circle text-success me-2"></i>Parts Inventory</li>
+                                                <li><i class="bi bi-check-circle text-success me-2"></i>Service History Tracking</li>
+                                                <li><i class="bi bi-check-circle text-success me-2"></i>Membership Management</li>
+                                                <li><i class="bi bi-check-circle text-success me-2"></i>Reporting & Analytics</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Technology Stack</h5>
+                                </div>
+                                <div class="card-body">
+                                    <ul class="list-unstyled">
+                                        <li><strong>Backend:</strong> Flask (Python)</li>
+                                        <li><strong>Database:</strong> MySQL 8.0</li>
+                                        <li><strong>Frontend:</strong> HTML, CSS, JavaScript</li>
+                                        <li><strong>UI Framework:</strong> Bootstrap 5</li>
+                                        <li><strong>Authentication:</strong> JWT Tokens</li>
+                                        <li><strong>Container:</strong> Docker</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card mt-4">
+                        <div class="card-header">
+                            <h5 class="mb-0">User Account Types & Access Levels</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-4">
+                                <div class="col-md-4">
+                                    <div class="text-center p-3 bg-light rounded">
+                                        <i class="bi bi-shield-check display-4 text-primary mb-3"></i>
+                                        <h6 class="fw-bold">Admin Account</h6>
+                                        <p class="small text-muted">Full system access including user management, system configuration, and all administrative functions.</p>
+                                        <span class="badge badge-custom">18 Menu Items</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="text-center p-3 bg-light rounded">
+                                        <i class="bi bi-person-badge display-4 text-success mb-3"></i>
+                                        <h6 class="fw-bold">Employee Account</h6>
+                                        <p class="small text-muted">Access to work orders, inspections, and assigned tasks. No inventory or administrative access.</p>
+                                        <span class="badge badge-custom">3 Menu Items</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="text-center p-3 bg-light rounded">
+                                        <i class="bi bi-person display-4 text-info mb-3"></i>
+                                        <h6 class="fw-bold">Customer Account</h6>
+                                        <p class="small text-muted">Vehicle management, HMO enrollment, appointment booking, and payment submissions.</p>
+                                        <span class="badge badge-custom">6 Menu Items</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- API Modules -->
+                <section id="modules" class="mb-5">
+                    <h2 class="section-title">API Modules & Endpoints</h2>
+                    
+                    <div class="row g-4">
+                        <!-- Core System Modules -->
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Core System Modules</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <div class="api-endpoint" onclick="toggleEndpoints('auth')">
+                                                <h6><i class="bi bi-shield-lock me-2"></i>mod_1_auth.py</h6>
+                                                <p class="mb-2 small">Authentication and authorization system</p>
+                                                <div id="auth-endpoints" style="display: none;">
+                                                    <div class="mt-2">
+                                                        <span class="api-method method-post">POST</span>/api/auth/login
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-post">POST</span>/api/auth/logout
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-post">POST</span>/api/auth/register
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-get">GET</span>/api/auth/verify-token
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="api-endpoint" onclick="toggleEndpoints('dashboard')">
+                                                <h6><i class="bi bi-speedometer2 me-2"></i>mod_0_dashboard.py</h6>
+                                                <p class="mb-2 small">Dashboard and menu management</p>
+                                                <div id="dashboard-endpoints" style="display: none;">
+                                                    <div class="mt-2">
+                                                        <span class="api-method method-get">GET</span>/api/user/info
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-get">GET</span>/api/dashboard/menu
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-get">GET</span>/api/dashboard/widgets
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="api-endpoint" onclick="toggleEndpoints('users')">
+                                                <h6><i class="bi bi-people me-2"></i>mod_1_user_management.py</h6>
+                                                <p class="mb-2 small">User account management (Admin only)</p>
+                                                <div id="users-endpoints" style="display: none;">
+                                                    <div class="mt-2">
+                                                        <span class="api-method method-get">GET</span>/api/admin/users
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-post">POST</span>/api/admin/users
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-put">PUT</span>/api/admin/users/{user_id}
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-delete">DELETE</span>/api/admin/users/{user_id}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="api-endpoint" onclick="toggleEndpoints('cms')">
+                                                <h6><i class="bi bi-file-text me-2"></i>mod_2_cms.py</h6>
+                                                <p class="mb-2 small">Content management system</p>
+                                                <div id="cms-endpoints" style="display: none;">
+                                                    <div class="mt-2">
+                                                        <span class="api-method method-get">GET</span>/api/admin/content
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-post">POST</span>/api/admin/content
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-put">PUT</span>/api/admin/content/{page_id}
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-delete">DELETE</span>/api/admin/content/{page_id}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Vehicle Management Modules -->
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Vehicle Management Modules</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <div class="api-endpoint" onclick="toggleEndpoints('vehicle-types')">
+                                                <h6><i class="bi bi-car-front me-2"></i>mod_3_vehicle_types.py</h6>
+                                                <p class="mb-2 small">Vehicle specifications and models</p>
+                                                <div id="vehicle-types-endpoints" style="display: none;">
+                                                    <div class="mt-2">
+                                                        <span class="api-method method-get">GET</span>/api/admin/vehicle-types
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-post">POST</span>/api/admin/vehicle-types
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-put">PUT</span>/api/admin/vehicle-types/{type_id}
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-get">GET</span>/api/public/vehicle-types
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="api-endpoint" onclick="toggleEndpoints('customer-vehicles')">
+                                                <h6><i class="bi bi-car-front-fill me-2"></i>mod_5_customer_vehicles.py</h6>
+                                                <p class="mb-2 small">Customer vehicle registration and management</p>
+                                                <div id="customer-vehicles-endpoints" style="display: none;">
+                                                    <div class="mt-2">
+                                                        <span class="api-method method-get">GET</span>/api/customer/vehicles
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-post">POST</span>/api/customer/vehicles
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-put">PUT</span>/api/customer/vehicles/{vehicle_id}
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-delete">DELETE</span>/api/customer/vehicles/{vehicle_id}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="api-endpoint" onclick="toggleEndpoints('admin-vehicles')">
+                                                <h6><i class="bi bi-tools me-2"></i>mod_5_admin_vehicles.py</h6>
+                                                <p class="mb-2 small">Admin vehicle management and oversight</p>
+                                                <div id="admin-vehicles-endpoints" style="display: none;">
+                                                    <div class="mt-2">
+                                                        <span class="api-method method-get">GET</span>/api/admin/vehicles
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-get">GET</span>/api/admin/vehicles/{vehicle_id}
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-put">PUT</span>/api/admin/vehicles/{vehicle_id}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="api-endpoint" onclick="toggleEndpoints('inspections')">
+                                                <h6><i class="bi bi-search me-2"></i>mod_6_inspection.py</h6>
+                                                <p class="mb-2 small">Vehicle inspection management</p>
+                                                <div id="inspections-endpoints" style="display: none;">
+                                                    <div class="mt-2">
+                                                        <span class="api-method method-get">GET</span>/api/admin/inspections
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-post">POST</span>/api/admin/inspections
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-put">PUT</span>/api/admin/inspections/{inspection_id}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Service Management Modules -->
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Service Management Modules</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <div class="api-endpoint" onclick="toggleEndpoints('services')">
+                                                <h6><i class="bi bi-tools me-2"></i>mod_3_services.py</h6>
+                                                <p class="mb-2 small">Service catalog and pricing management</p>
+                                                <div id="services-endpoints" style="display: none;">
+                                                    <div class="mt-2">
+                                                        <span class="api-method method-get">GET</span>/api/admin/services
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-post">POST</span>/api/admin/services
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-put">PUT</span>/api/admin/services/{service_id}
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-get">GET</span>/api/public/services
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="api-endpoint" onclick="toggleEndpoints('appointments')">
+                                                <h6><i class="bi bi-calendar-check me-2"></i>mod_5_customer_appointments.py</h6>
+                                                <p class="mb-2 small">Customer appointment booking and management</p>
+                                                <div id="appointments-endpoints" style="display: none;">
+                                                    <div class="mt-2">
+                                                        <span class="api-method method-get">GET</span>/api/customer/appointments
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-post">POST</span>/api/customer/appointments
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-put">PUT</span>/api/customer/appointments/{appointment_id}
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-delete">DELETE</span>/api/customer/appointments/{appointment_id}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="api-endpoint" onclick="toggleEndpoints('work-orders')">
+                                                <h6><i class="bi bi-clipboard-data me-2"></i>mod_10_admin_workorders.py</h6>
+                                                <p class="mb-2 small">Work order management and tracking</p>
+                                                <div id="work-orders-endpoints" style="display: none;">
+                                                    <div class="mt-2">
+                                                        <span class="api-method method-get">GET</span>/api/admin/work-orders
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-post">POST</span>/api/admin/work-orders
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-put">PUT</span>/api/admin/work-orders/{work_order_id}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="api-endpoint" onclick="toggleEndpoints('service-history')">
+                                                <h6><i class="bi bi-clock-history me-2"></i>mod_9_customer_service_history.py</h6>
+                                                <p class="mb-2 small">Service history and maintenance records</p>
+                                                <div id="service-history-endpoints" style="display: none;">
+                                                    <div class="mt-2">
+                                                        <span class="api-method method-get">GET</span>/api/customer/service-history
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-get">GET</span>/api/customer/service-history/{vehicle_id}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- HMO Management Modules -->
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">HMO Management Modules</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <div class="api-endpoint" onclick="toggleEndpoints('enrollment')">
+                                                <h6><i class="bi bi-clipboard-check me-2"></i>mod_7_customer_enrollment.py</h6>
+                                                <p class="mb-2 small">Customer HMO enrollment with 5-step process</p>
+                                                <div id="enrollment-endpoints" style="display: none;">
+                                                    <div class="mt-2">
+                                                        <span class="api-method method-get">GET</span>/api/customer/enrollment/status
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-post">POST</span>/api/customer/enrollment/submit
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-get">GET</span>/api/customer/enrollment/fee-calculation
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="api-endpoint" onclick="toggleEndpoints('admin-enrollment')">
+                                                <h6><i class="bi bi-person-check me-2"></i>mod_7_admin_enrollment.py</h6>
+                                                <p class="mb-2 small">Admin enrollment processing and approval</p>
+                                                <div id="admin-enrollment-endpoints" style="display: none;">
+                                                    <div class="mt-2">
+                                                        <span class="api-method method-get">GET</span>/api/admin/enrollments
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-put">PUT</span>/api/admin/enrollments/{enrollment_id}
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-get">GET</span>/api/admin/enrollments/{enrollment_id}/details
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="api-endpoint" onclick="toggleEndpoints('memberships')">
+                                                <h6><i class="bi bi-card-checklist me-2"></i>mod_8_admin_membership.py</h6>
+                                                <p class="mb-2 small">Active membership management</p>
+                                                <div id="memberships-endpoints" style="display: none;">
+                                                    <div class="mt-2">
+                                                        <span class="api-method method-get">GET</span>/api/admin/memberships
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-post">POST</span>/api/admin/memberships
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-put">PUT</span>/api/admin/memberships/{membership_id}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="api-endpoint" onclick="toggleEndpoints('fee-schedules')">
+                                                <h6><i class="bi bi-currency-dollar me-2"></i>mod_4_fee_schedules.py</h6>
+                                                <p class="mb-2 small">HMO pricing and fee structure management</p>
+                                                <div id="fee-schedules-endpoints" style="display: none;">
+                                                    <div class="mt-2">
+                                                        <span class="api-method method-get">GET</span>/api/admin/fee-schedules
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-post">POST</span>/api/admin/fee-schedules
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-put">PUT</span>/api/admin/fee-schedules/{schedule_id}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Payment Management Modules -->
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Payment Management Modules</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <div class="api-endpoint" onclick="toggleEndpoints('customer-payments')">
+                                                <h6><i class="bi bi-credit-card me-2"></i>mod_8_customer_payments.py</h6>
+                                                <p class="mb-2 small">Customer payment submissions and tracking</p>
+                                                <div id="customer-payments-endpoints" style="display: none;">
+                                                    <div class="mt-2">
+                                                        <span class="api-method method-get">GET</span>/api/customer/payments/obligations
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-post">POST</span>/api/customer/payments/proof
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-get">GET</span>/api/customer/payments/history
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="api-endpoint" onclick="toggleEndpoints('admin-payments')">
+                                                <h6><i class="bi bi-cash-stack me-2"></i>mod_8_admin_payments.py</h6>
+                                                <p class="mb-2 small">Admin payment processing and verification</p>
+                                                <div id="admin-payments-endpoints" style="display: none;">
+                                                    <div class="mt-2">
+                                                        <span class="api-method method-get">GET</span>/api/admin/payments/proofs
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-put">PUT</span>/api/admin/payments/proofs/{proof_id}
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-get">GET</span>/api/admin/payments/obligations
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Additional Modules -->
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Additional System Modules</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <div class="api-endpoint" onclick="toggleEndpoints('inventory')">
+                                                <h6><i class="bi bi-box-seam me-2"></i>mod_10_parts_inventory.py</h6>
+                                                <p class="mb-2 small">Parts inventory management</p>
+                                                <div id="inventory-endpoints" style="display: none;">
+                                                    <div class="mt-2">
+                                                        <span class="api-method method-get">GET</span>/api/parts-inventory
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-post">POST</span>/api/parts-inventory
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-put">PUT</span>/api/parts-inventory/{part_id}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="api-endpoint" onclick="toggleEndpoints('feedback')">
+                                                <h6><i class="bi bi-chat-dots me-2"></i>mod_2_user_feedback.py</h6>
+                                                <p class="mb-2 small">Customer feedback and testimonials</p>
+                                                <div id="feedback-endpoints" style="display: none;">
+                                                    <div class="mt-2">
+                                                        <span class="api-method method-get">GET</span>/api/public/testimonials
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-post">POST</span>/api/public/contact
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="api-endpoint" onclick="toggleEndpoints('settings')">
+                                                <h6><i class="bi bi-gear me-2"></i>mod_admin_settings.py</h6>
+                                                <p class="mb-2 small">System configuration and settings</p>
+                                                <div id="settings-endpoints" style="display: none;">
+                                                    <div class="mt-2">
+                                                        <span class="api-method method-get">GET</span>/api/admin/settings
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-put">PUT</span>/api/admin/settings/{setting_key}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="api-endpoint" onclick="toggleEndpoints('public')">
+                                                <h6><i class="bi bi-globe me-2"></i>mod_2_public.py</h6>
+                                                <p class="mb-2 small">Public website content and information</p>
+                                                <div id="public-endpoints" style="display: none;">
+                                                    <div class="mt-2">
+                                                        <span class="api-method method-get">GET</span>/api/public/content/{slug}
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <span class="api-method method-get">GET</span>/api/public/services
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- User Workflows -->
+                <section id="workflows" class="mb-5">
+                    <h2 class="section-title">User Workflows</h2>
+                    
+                    <!-- Customer Workflow -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="bi bi-person me-2"></i>Customer Workflow</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <div class="workflow-step" data-step="1">
+                                        <h6 class="fw-bold text-primary">Account Registration</h6>
+                                        <p class="small mb-2">Customer creates account and verifies email</p>
+                                        <div class="small text-muted">
+                                            <i class="bi bi-arrow-right me-1"></i>Uses mod_1_auth.py<br>
+                                            <i class="bi bi-arrow-right me-1"></i>Creates user record in database
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="workflow-step" data-step="2">
+                                        <h6 class="fw-bold text-primary">Vehicle Registration</h6>
+                                        <p class="small mb-2">Add vehicle details and specifications</p>
+                                        <div class="small text-muted">
+                                            <i class="bi bi-arrow-right me-1"></i>Uses mod_5_customer_vehicles.py<br>
+                                            <i class="bi bi-arrow-right me-1"></i>Links to vehicle_types table
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="workflow-step" data-step="3">
+                                        <h6 class="fw-bold text-primary">HMO Enrollment</h6>
+                                        <p class="small mb-2">5-step enrollment process with payment setup</p>
+                                        <div class="small text-muted">
+                                            <i class="bi bi-arrow-right me-1"></i>Uses mod_7_customer_enrollment.py<br>
+                                            <i class="bi bi-arrow-right me-1"></i>Creates payment obligations automatically
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="workflow-step" data-step="4">
+                                        <h6 class="fw-bold text-primary">Vehicle Inspection</h6>
+                                        <p class="small mb-2">Schedule and complete vehicle inspection</p>
+                                        <div class="small text-muted">
+                                            <i class="bi bi-arrow-right me-1"></i>Admin schedules via mod_6_inspection.py<br>
+                                            <i class="bi bi-arrow-right me-1"></i>Employee conducts inspection
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="workflow-step" data-step="5">
+                                        <h6 class="fw-bold text-primary">Membership Activation</h6>
+                                        <p class="small mb-2">Admin approves enrollment and activates membership</p>
+                                        <div class="small text-muted">
+                                            <i class="bi bi-arrow-right me-1"></i>Uses mod_7_admin_enrollment.py<br>
+                                            <i class="bi bi-arrow-right me-1"></i>Creates active membership record
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="workflow-step" data-step="6">
+                                        <h6 class="fw-bold text-primary">Service Booking</h6>
+                                        <p class="small mb-2">Book appointments and track service history</p>
+                                        <div class="small text-muted">
+                                            <i class="bi bi-arrow-right me-1"></i>Uses mod_5_customer_appointments.py<br>
+                                            <i class="bi bi-arrow-right me-1"></i>View history via mod_9_customer_service_history.py
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Admin Workflow -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="bi bi-shield-check me-2"></i>Admin Workflow</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <div class="workflow-step" data-step="1">
+                                        <h6 class="fw-bold text-success">System Configuration</h6>
+                                        <p class="small mb-2">Setup vehicle types, services, and pricing</p>
+                                        <div class="small text-muted">
+                                            <i class="bi bi-arrow-right me-1"></i>Vehicle Types: mod_3_vehicle_types.py<br>
+                                            <i class="bi bi-arrow-right me-1"></i>Services: mod_3_services.py<br>
+                                            <i class="bi bi-arrow-right me-1"></i>Pricing: mod_4_fee_schedules.py
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="workflow-step" data-step="2">
+                                        <h6 class="fw-bold text-success">Enrollment Processing</h6>
+                                        <p class="small mb-2">Review applications and schedule inspections</p>
+                                        <div class="small text-muted">
+                                            <i class="bi bi-arrow-right me-1"></i>Uses mod_7_admin_enrollment.py<br>
+                                            <i class="bi bi-arrow-right me-1"></i>Schedule via mod_6_inspection.py
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="workflow-step" data-step="3">
+                                        <h6 class="fw-bold text-success">Membership Management</h6>
+                                        <p class="small mb-2">Activate memberships and manage renewals</p>
+                                        <div class="small text-muted">
+                                            <i class="bi bi-arrow-right me-1"></i>Uses mod_8_admin_membership.py<br>
+                                            <i class="bi bi-arrow-right me-1"></i>Payment tracking via mod_8_admin_payments.py
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="workflow-step" data-step="4">
+                                        <h6 class="fw-bold text-success">Service Operations</h6>
+                                        <p class="small mb-2">Manage appointments and work orders</p>
+                                        <div class="small text-muted">
+                                            <i class="bi bi-arrow-right me-1"></i>Appointments: mod_6_admin_appointments.py<br>
+                                            <i class="bi bi-arrow-right me-1"></i>Work Orders: mod_10_admin_workorders.py
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="workflow-step" data-step="5">
+                                        <h6 class="fw-bold text-success">Payment Processing</h6>
+                                        <p class="small mb-2">Verify payment proofs and process payments</p>
+                                        <div class="small text-muted">
+                                            <i class="bi bi-arrow-right me-1"></i>Uses mod_8_admin_payments.py<br>
+                                            <i class="bi bi-arrow-right me-1"></i>Updates payment_proofs and payments tables
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="workflow-step" data-step="6">
+                                        <h6 class="fw-bold text-success">User Management</h6>
+                                        <p class="small mb-2">Manage user accounts and system access</p>
+                                        <div class="small text-muted">
+                                            <i class="bi bi-arrow-right me-1"></i>Uses mod_1_user_management.py<br>
+                                            <i class="bi bi-arrow-right me-1"></i>Role-based access control
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Employee Workflow -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="bi bi-person-badge me-2"></i>Employee Workflow</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <div class="workflow-step" data-step="1">
+                                        <h6 class="fw-bold text-info">Work Order Assignment</h6>
+                                        <p class="small mb-2">Receive and accept assigned work orders</p>
+                                        <div class="small text-muted">
+                                            <i class="bi bi-arrow-right me-1"></i>Uses mod_10_employee_workorders.py<br>
+                                            <i class="bi bi-arrow-right me-1"></i>Updates work_orders table status
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="workflow-step" data-step="2">
+                                        <h6 class="fw-bold text-info">Vehicle Inspection</h6>
+                                        <p class="small mb-2">Conduct vehicle inspections for HMO enrollment</p>
+                                        <div class="small text-muted">
+                                            <i class="bi bi-arrow-right me-1"></i>Uses mod_6_inspection.py<br>
+                                            <i class="bi bi-arrow-right me-1"></i>Records in vehicle_inspections table
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="workflow-step" data-step="3">
+                                        <h6 class="fw-bold text-info">Service Completion</h6>
+                                        <p class="small mb-2">Complete services and update work orders</p>
+                                        <div class="small text-muted">
+                                            <i class="bi bi-arrow-right me-1"></i>Updates work order status<br>
+                                            <i class="bi bi-arrow-right me-1"></i>Records parts usage and labor hours
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- Setup Guide -->
+                <section id="setup" class="mb-5">
+                    <h2 class="section-title">Complete System Setup Guide</h2>
+                    
+                    <!-- Initial Installation -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0">Phase 1: Initial Installation & Database Setup</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6 class="text-primary">1. Database Container Setup</h6>
+                                    <div class="code-block">
+# Start MySQL Docker Container
+docker run --name mysql-lms -p 3307:3306 \
+  -e MYSQL_ROOT_PASSWORD=password \
+  -e MYSQL_DATABASE=car_maintenance \
+  -d mysql:8.0
+
+# Verify container is running
+docker ps | grep mysql-lms
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6 class="text-primary">2. Application Setup</h6>
+                                    <div class="code-block">
+# Install Python dependencies
+pip install -r requirements.txt
+
+# Configure environment variables
+cp .env.example .env
+# Edit .env file with database credentials
+
+# Initialize database schema
+python database.py
+
+# Start the application
+python start.py
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-4">
+                                <h6 class="text-primary">3. Create Initial Admin Account</h6>
+                                <p>The system requires an initial admin account to be created manually in the database:</p>
+                                <div class="code-block">
+# Connect to MySQL container
+docker exec -it mysql-lms mysql -u root -ppassword car_maintenance
+
+# Create admin user (replace with actual hashed password)
+INSERT INTO users (
+    user_type, email, password_hash, first_name, last_name, 
+    is_active, registration_date
+) VALUES (
+    'admin', 'admin@yourdomain.com', 
+    '$2b$12$your_hashed_password_here', 
+    'System', 'Administrator', 
+    1, NOW()
+);
+                                </div>
+                                <div class="alert alert-warning mt-2">
+                                    <i class="bi bi-exclamation-triangle me-2"></i>
+                                    <strong>Important:</strong> Use a proper password hashing tool to generate the password_hash. Never store plain text passwords.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Admin Configuration Steps -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0">Phase 2: Admin Configuration (Required Setup Order)</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="alert alert-info">
+                                <i class="bi bi-info-circle me-2"></i>
+                                <strong>Access the system at:</strong> http://localhost:5001 and login with your admin account
+                            </div>
+
+                            <div class="row g-4">
+                                <div class="col-12">
+                                    <h6 class="text-success fw-bold">Step 1: Vehicle Types Management</h6>
+                                    <div class="p-3 bg-light rounded">
+                                        <p><strong>Menu:</strong> Admin → Vehicle Types</p>
+                                        <p><strong>Purpose:</strong> Define all supported vehicle makes, models, and specifications</p>
+                                        <p><strong>Required Actions:</strong></p>
+                                        <ul class="mb-2">
+                                            <li>Add vehicle makes (Toyota, Honda, Ford, etc.)</li>
+                                            <li>Add specific models for each make</li>
+                                            <li>Set year ranges (year_from, year_to)</li>
+                                            <li>Define fuel types (gasoline, diesel, hybrid, electric)</li>
+                                            <li>Set transmission types (manual, automatic, CVT)</li>
+                                        </ul>
+                                        <div class="small text-muted">
+                                            <strong>Database Impact:</strong> Populates vehicle_types table which is referenced by customer_vehicles and hmo_fee_schedules
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <h6 class="text-success fw-bold">Step 2: Services Catalog</h6>
+                                    <div class="p-3 bg-light rounded">
+                                        <p><strong>Menu:</strong> Admin → Services</p>
+                                        <p><strong>Purpose:</strong> Define all available maintenance and repair services</p>
+                                        <p><strong>Required Actions:</strong></p>
+                                        <ul class="mb-2">
+                                            <li>Add service categories (maintenance, repair, inspection, emergency)</li>
+                                            <li>Create service codes and names</li>
+                                            <li>Set labor hours and standard rates</li>
+                                            <li>Define HMO coverage eligibility</li>
+                                            <li>Set coverage percentages (typically 85% for labor)</li>
+                                        </ul>
+                                        <div class="small text-muted">
+                                            <strong>Database Impact:</strong> Populates services table used by appointments, service_history, and hmo_service_entitlements
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <h6 class="text-success fw-bold">Step 3: Service Requirements</h6>
+                                    <div class="p-3 bg-light rounded">
+                                        <p><strong>Menu:</strong> Admin → Service Requirements</p>
+                                        <p><strong>Purpose:</strong> Set maintenance schedules by vehicle type</p>
+                                        <p><strong>Required Actions:</strong></p>
+                                        <ul class="mb-2">
+                                            <li>Link services to vehicle types</li>
+                                            <li>Set kilometer-based requirements (e.g., every 10,000 km)</li>
+                                            <li>Set time-based requirements (e.g., every 6 months)</li>
+                                            <li>Define service priorities (low, medium, high, critical)</li>
+                                            <li>Mark mandatory vs optional services</li>
+                                        </ul>
+                                        <div class="small text-muted">
+                                            <strong>Database Impact:</strong> Populates vehicle_service_requirements table for service due calculations
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <h6 class="text-success fw-bold">Step 4: HMO Fee Schedules</h6>
+                                    <div class="p-3 bg-light rounded">
+                                        <p><strong>Menu:</strong> Admin → Fee Schedules</p>
+                                        <p><strong>Purpose:</strong> Configure HMO pricing by vehicle type and coverage level</p>
+                                        <p><strong>Required Actions:</strong></p>
+                                        <ul class="mb-2">
+                                            <li>Set base annual fees by vehicle type</li>
+                                            <li>Define coverage levels (basic, standard, premium, comprehensive)</li>
+                                            <li>Set vehicle age ranges and pricing tiers</li>
+                                            <li>Configure condition multipliers (excellent, good, fair, poor)</li>
+                                            <li>Set effective date ranges</li>
+                                        </ul>
+                                        <div class="small text-muted">
+                                            <strong>Database Impact:</strong> Populates hmo_fee_schedules table used for enrollment fee calculations
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <h6 class="text-success fw-bold">Step 5: Service Entitlements</h6>
+                                    <div class="p-3 bg-light rounded">
+                                        <p><strong>Menu:</strong> Admin → Service Entitlements</p>
+                                        <p><strong>Purpose:</strong> Define HMO coverage by service type and membership level</p>
+                                        <p><strong>Required Actions:</strong></p>
+                                        <ul class="mb-2">
+                                            <li>Link services to HMO coverage levels</li>
+                                            <li>Set free quantities per year (e.g., 2 free oil changes)</li>
+                                            <li>Define coverage percentages by service</li>
+                                            <li>Set maximum amounts per service</li>
+                                            <li>Configure effective date ranges</li>
+                                        </ul>
+                                        <div class="small text-muted">
+                                            <strong>Database Impact:</strong> Populates hmo_service_entitlements table for coverage calculations
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <h6 class="text-success fw-bold">Step 6: Parts Inventory Setup</h6>
+                                    <div class="p-3 bg-light rounded">
+                                        <p><strong>Menu:</strong> Admin → Parts Inventory</p>
+                                        <p><strong>Purpose:</strong> Add parts catalog and suppliers</p>
+                                        <p><strong>Required Actions:</strong></p>
+                                        <ul class="mb-2">
+                                            <li>Add supplier information</li>
+                                            <li>Create parts catalog with part numbers</li>
+                                            <li>Set cost and selling prices</li>
+                                            <li>Define HMO covered prices (customer pays 100% for parts)</li>
+                                            <li>Set stock levels and reorder points</li>
+                                        </ul>
+                                        <div class="small text-muted">
+                                            <strong>Database Impact:</strong> Populates parts_inventory and suppliers tables
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <h6 class="text-success fw-bold">Step 7: Employee Account Creation</h6>
+                                    <div class="p-3 bg-light rounded">
+                                        <p><strong>Menu:</strong> Admin → User Management</p>
+                                        <p><strong>Purpose:</strong> Create technician and employee accounts</p>
+                                        <p><strong>Required Actions:</strong></p>
+                                        <ul class="mb-2">
+                                            <li>Create employee user accounts</li>
+                                            <li>Set user_type to 'employee'</li>
+                                            <li>Assign appropriate roles and permissions</li>
+                                            <li>Provide login credentials to employees</li>
+                                        </ul>
+                                        <div class="small text-muted">
+                                            <strong>Database Impact:</strong> Creates employee records in users table
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <h6 class="text-success fw-bold">Step 8: Content Management</h6>
+                                    <div class="p-3 bg-light rounded">
+                                        <p><strong>Menu:</strong> Admin → Content Management</p>
+                                        <p><strong>Purpose:</strong> Configure public website content</p>
+                                        <p><strong>Required Actions:</strong></p>
+                                        <ul class="mb-2">
+                                            <li>Create service information pages</li>
+                                            <li>Add FAQ content</li>
+                                            <li>Configure testimonial settings</li>
+                                            <li>Set up contact information</li>
+                                            <li>Publish content pages</li>
+                                        </ul>
+                                        <div class="small text-muted">
+                                            <strong>Database Impact:</strong> Populates content_pages table for public website
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <h6 class="text-success fw-bold">Step 9: System Settings</h6>
+                                    <div class="p-3 bg-light rounded">
+                                        <p><strong>Menu:</strong> Admin → Settings</p>
+                                        <p><strong>Purpose:</strong> Configure system-wide settings and business rules</p>
+                                        <p><strong>Required Actions:</strong></p>
+                                        <ul class="mb-2">
+                                            <li>Set business hours and operating days</li>
+                                            <li>Configure notification settings</li>
+                                            <li>Set payment terms and grace periods</li>
+                                            <li>Configure automatic renewal settings</li>
+                                            <li>Set system maintenance schedules</li>
+                                        </ul>
+                                        <div class="small text-muted">
+                                            <strong>Database Impact:</strong> Populates settings table with system configuration
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="alert alert-success mt-4">
+                                <i class="bi bi-check-circle me-2"></i>
+                                <strong>Setup Complete!</strong> After completing these steps, the system is ready for customer registrations and HMO enrollments.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Operational Workflow -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Phase 3: Daily Operations Workflow</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <div class="p-3 bg-primary text-white rounded">
+                                        <h6 class="fw-bold">Enrollment Processing</h6>
+                                        <ul class="small mb-0">
+                                            <li>Review new enrollments</li>
+                                            <li>Schedule vehicle inspections</li>
+                                            <li>Approve/reject applications</li>
+                                            <li>Activate memberships</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="p-3 bg-success text-white rounded">
+                                        <h6 class="fw-bold">Service Management</h6>
+                                        <ul class="small mb-0">
+                                            <li>Schedule appointments</li>
+                                            <li>Create work orders</li>
+                                            <li>Assign technicians</li>
+                                            <li>Track service completion</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="p-3 bg-info text-white rounded">
+                                        <h6 class="fw-bold">Payment Processing</h6>
+                                        <ul class="small mb-0">
+                                            <li>Review payment proofs</li>
+                                            <li>Approve/reject payments</li>
+                                            <li>Process refunds</li>
+                                            <li>Generate payment reports</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- Database Schema -->
+                <section id="database" class="mb-5">
+                    <h2 class="section-title">Database Schema & Table Structures</h2>
+                    
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <p class="lead">Complete database schema with 29 interconnected tables supporting the entire HMO management system.</p>
+                            <div class="row g-3">
+                                <div class="col-md-3 text-center">
+                                    <div class="stats-number text-primary">29</div>
+                                    <div class="small">Database Tables</div>
+                                </div>
+                                <div class="col-md-3 text-center">
+                                    <div class="stats-number text-success">200+</div>
+                                    <div class="small">Table Columns</div>
+                                </div>
+                                <div class="col-md-3 text-center">
+                                    <div class="stats-number text-info">50+</div>
+                                    <div class="small">Foreign Key Relations</div>
+                                </div>
+                                <div class="col-md-3 text-center">
+                                    <div class="stats-number text-warning">15+</div>
+                                    <div class="small">Indexed Fields</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Core System Tables -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0">Core System Tables</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="table-schema">
+                                        <div class="table-name">users</div>
+                                        <div class="column-list">
+<strong>Primary Key:</strong> user_id (INT, AUTO_INCREMENT)
+<strong>Core Fields:</strong>
+• user_type (ENUM: employee, customer, admin)
+• account_type (ENUM: individual, business)
+• email (VARCHAR(255), UNIQUE)
+• password_hash (VARCHAR(255))
+• first_name, last_name (VARCHAR(100))
+• phone_number (VARCHAR(20))
+• is_active (TINYINT(1))
+• registration_date, last_login (TIMESTAMP)
+<strong>Security Fields:</strong>
+• failed_login_attempts (INT)
+• locked_until (TIMESTAMP)
+• email_verified (TINYINT(1))
+• email_verification_token (VARCHAR(255))
+• password_reset_token (VARCHAR(255))
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="table-schema">
+                                        <div class="table-name">settings</div>
+                                        <div class="column-list">
+<strong>Primary Key:</strong> setting_id (INT, AUTO_INCREMENT)
+<strong>Core Fields:</strong>
+• setting_key (VARCHAR(100), UNIQUE)
+• setting_value (TEXT)
+• category (VARCHAR(50))
+• display_order (INT)
+• is_active (TINYINT(1))
+• created_at, updated_at (TIMESTAMP)
+
+<strong>Purpose:</strong> System configuration parameters
+<strong>Usage:</strong> Business rules, notification settings, 
+payment terms, operating hours
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="table-schema">
+                                        <div class="table-name">content_pages</div>
+                                        <div class="column-list">
+<strong>Primary Key:</strong> page_id (INT, AUTO_INCREMENT)
+<strong>Core Fields:</strong>
+• page_slug (VARCHAR(100), UNIQUE)
+• title (VARCHAR(200))
+• content (TEXT)
+• meta_description (VARCHAR(300))
+• meta_keywords (VARCHAR(500))
+• page_type (ENUM: info, service, faq, testimonial, news)
+• display_order (INT)
+• is_published, is_featured (TINYINT(1))
+• author_id (FK to users)
+• published_date (TIMESTAMP)
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="table-schema">
+                                        <div class="table-name">audit_trail</div>
+                                        <div class="column-list">
+<strong>Primary Key:</strong> audit_id (INT, AUTO_INCREMENT)
+<strong>Core Fields:</strong>
+• table_name (VARCHAR(100))
+• record_id (INT)
+• action (ENUM: INSERT, UPDATE, DELETE)
+• old_values, new_values (JSON)
+• user_id (FK to users)
+• ip_address (VARCHAR(45))
+• user_agent (TEXT)
+• timestamp (TIMESTAMP)
+
+<strong>Purpose:</strong> System audit logging and change tracking
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Vehicle Management Tables -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0">Vehicle Management Tables</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="table-schema">
+                                        <div class="table-name">vehicle_types</div>
+                                        <div class="column-list">
+<strong>Primary Key:</strong> vehicle_type_id (INT, AUTO_INCREMENT)
+<strong>Core Fields:</strong>
+• make (VARCHAR(50)) - Toyota, Honda, Ford, etc.
+• model (VARCHAR(100)) - Camry, Civic, F-150, etc.
+• body_type (VARCHAR(50)) - Sedan, SUV, Truck, etc.
+• fuel_type (ENUM: gasoline, diesel, hybrid, electric, lpg)
+• engine_displacement (VARCHAR(20))
+• transmission_type (ENUM: manual, automatic, cvt)
+• number_of_doors, number_of_seats (TINYINT)
+• year_from, year_to (YEAR)
+• notes (TEXT)
+• is_active (TINYINT(1))
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="table-schema">
+                                        <div class="table-name">customer_vehicles</div>
+                                        <div class="column-list">
+<strong>Primary Key:</strong> customer_vehicle_id (INT, AUTO_INCREMENT)
+<strong>Foreign Keys:</strong>
+• user_id (FK to users)
+• vehicle_type_id (FK to vehicle_types)
+<strong>Core Fields:</strong>
+• vin (VARCHAR(17), UNIQUE)
+• license_plate (VARCHAR(20))
+• color (VARCHAR(50))
+• year (YEAR)
+• purchase_date (DATE)
+• odometer_start, odometer_latest (INT)
+• last_service_date (DATE)
+• next_service_due_date, next_service_due_km (DATE, INT)
+• insurance_expiry, registration_expiry (DATE)
+• status (ENUM: active, inactive, sold, scrapped)
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="table-schema">
+                                        <div class="table-name">vehicle_inspections</div>
+                                        <div class="column-list">
+<strong>Primary Key:</strong> inspection_id (INT, AUTO_INCREMENT)
+<strong>Foreign Keys:</strong>
+• enrollment_id (FK to hmo_enrollments)
+• customer_vehicle_id (FK to customer_vehicles)
+• inspector_id (FK to users)
+<strong>Condition Fields:</strong>
+• overall_condition (ENUM: excellent, good, fair, poor, critical)
+• engine_condition, transmission_condition (ENUM)
+• brake_condition, tire_condition (ENUM)
+• electrical_condition, body_condition (ENUM)
+• mileage_at_inspection (INT)
+• inspection_notes, recommendations (TEXT)
+• photos_path, documents_path (VARCHAR(500))
+• passed (TINYINT(1))
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="table-schema">
+                                        <div class="table-name">odometer_updates</div>
+                                        <div class="column-list">
+<strong>Primary Key:</strong> odometer_update_id (INT, AUTO_INCREMENT)
+<strong>Foreign Keys:</strong>
+• customer_vehicle_id (FK to customer_vehicles)
+• updated_by (FK to users)
+<strong>Core Fields:</strong>
+• odometer_reading (INT)
+• update_date (TIMESTAMP)
+• update_source (ENUM: manual, service, inspection, system)
+• notes (TEXT)
+• is_verified (TINYINT(1))
+
+<strong>Purpose:</strong> Track vehicle mileage for service scheduling
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- HMO System Tables -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0">HMO System Tables</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="table-schema">
+                                        <div class="table-name">hmo_enrollments</div>
+                                        <div class="column-list">
+<strong>Primary Key:</strong> enrollment_id (INT, AUTO_INCREMENT)
+<strong>Foreign Keys:</strong>
+• user_id (FK to users)
+• customer_vehicle_id (FK to customer_vehicles)
+• processed_by (FK to users)
+<strong>Core Fields:</strong>
+• enrollment_date (TIMESTAMP)
+• status (ENUM: pending, inspection_scheduled, 
+  inspection_completed, approved, rejected, cancelled)
+• inspection_scheduled_date (DATE)
+• approval_date (DATE)
+• rejection_reason (TEXT)
+• notes (TEXT)
+
+<strong>Purpose:</strong> Track HMO enrollment applications
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="table-schema">
+                                        <div class="table-name">hmo_memberships</div>
+                                        <div class="column-list">
+<strong>Primary Key:</strong> membership_id (INT, AUTO_INCREMENT)
+<strong>Foreign Keys:</strong>
+• customer_vehicle_id (FK to customer_vehicles)
+• enrollment_id (FK to hmo_enrollments)
+<strong>Core Fields:</strong>
+• membership_number (VARCHAR(50), UNIQUE)
+• membership_start_date, membership_end_date (DATE)
+• annual_fee (DECIMAL(10,2))
+• payment_frequency (ENUM: monthly, quarterly, semi_annual, annual)
+• payment_status (ENUM: pending, paid, partial, overdue, cancelled)
+• auto_renewal (TINYINT(1))
+• status (ENUM: active, expired, cancelled, suspended)
+• coverage_level (ENUM: basic, standard, premium, comprehensive)
+• deductible_amount, max_annual_coverage (DECIMAL(10,2))
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="table-schema">
+                                        <div class="table-name">hmo_fee_schedules</div>
+                                        <div class="column-list">
+<strong>Primary Key:</strong> fee_schedule_id (INT, AUTO_INCREMENT)
+<strong>Foreign Keys:</strong>
+• vehicle_type_id (FK to vehicle_types)
+<strong>Core Fields:</strong>
+• coverage_level (ENUM: basic, standard, premium, comprehensive)
+• vehicle_age_min, vehicle_age_max (INT)
+• mileage_min, mileage_max (INT)
+• condition_factor (ENUM: excellent, good, fair, poor)
+• base_annual_fee (DECIMAL(10,2))
+• condition_multiplier (DECIMAL(3,2))
+• effective_from, effective_to (DATE)
+• is_active (TINYINT(1))
+
+<strong>Purpose:</strong> Pricing structure for HMO plans
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="table-schema">
+                                        <div class="table-name">hmo_service_entitlements</div>
+                                        <div class="column-list">
+<strong>Primary Key:</strong> entitlement_id (INT, AUTO_INCREMENT)
+<strong>Foreign Keys:</strong>
+• service_id (FK to services)
+<strong>Core Fields:</strong>
+• hmo_level (ENUM: basic, standard, premium, comprehensive)
+• free_quantity_per_year (INT)
+• coverage_percentage (DECIMAL(5,2))
+• max_amount_per_service (DECIMAL(10,2))
+• effective_from, effective_to (DATE)
+• is_active (TINYINT(1))
+
+<strong>Purpose:</strong> Define HMO coverage by service type
+<strong>Example:</strong> Premium level gets 2 free oil changes per year
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service Operations Tables -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0">Service Operations Tables</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="table-schema">
+                                        <div class="table-name">services</div>
+                                        <div class="column-list">
+<strong>Primary Key:</strong> service_id (INT, AUTO_INCREMENT)
+<strong>Core Fields:</strong>
+• service_code (VARCHAR(20), UNIQUE)
+• service_name (VARCHAR(200))
+• description (TEXT)
+• category (ENUM: maintenance, repair, inspection, emergency)
+• labor_hours (DECIMAL(4,2))
+• standard_labor_rate (DECIMAL(10,2))
+• estimated_duration_minutes (INT)
+• requires_appointment (TINYINT(1))
+• is_hmo_covered (TINYINT(1))
+• coverage_percentage (DECIMAL(5,2))
+• is_active (TINYINT(1))
+
+<strong>Purpose:</strong> Service catalog with pricing and HMO coverage
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="table-schema">
+                                        <div class="table-name">vehicle_service_requirements</div>
+                                        <div class="column-list">
+<strong>Primary Key:</strong> requirement_id (INT, AUTO_INCREMENT)
+<strong>Foreign Keys:</strong>
+• vehicle_type_id (FK to vehicle_types)
+• service_id (FK to services)
+<strong>Core Fields:</strong>
+• required_kilometers (INT) - e.g., every 10,000 km
+• required_months (INT) - e.g., every 6 months
+• priority (ENUM: low, medium, high, critical)
+• is_mandatory (TINYINT(1))
+• notes (TEXT)
+• effective_from, effective_to (DATE)
+• is_active (TINYINT(1))
+
+<strong>Purpose:</strong> Maintenance schedules by vehicle type
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="table-schema">
+                                        <div class="table-name">appointments</div>
+                                        <div class="column-list">
+<strong>Primary Key:</strong> appointment_id (INT, AUTO_INCREMENT)
+<strong>Foreign Keys:</strong>
+• customer_vehicle_id (FK to customer_vehicles)
+• service_id (FK to services)
+• assigned_technician_id, created_by (FK to users)
+<strong>Core Fields:</strong>
+• appointment_type (ENUM: service, inspection, consultation)
+• appointment_date (DATE)
+• start_time, end_time (TIME)
+• estimated_duration (INT)
+• status (ENUM: pending, confirmed, in_progress, completed, cancelled, no_show)
+• priority (ENUM: low, medium, high, emergency)
+• customer_notes, internal_notes (TEXT)
+• reminder_sent, confirmation_sent (TINYINT(1))
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="table-schema">
+                                        <div class="table-name">work_orders</div>
+                                        <div class="column-list">
+<strong>Primary Key:</strong> work_order_id (INT, AUTO_INCREMENT)
+<strong>Foreign Keys:</strong>
+• appointment_id (FK to appointments)
+• customer_vehicle_id (FK to customer_vehicles)
+• service_history_id (FK to service_history)
+• assigned_technician_id, supervisor_id (FK to users)
+<strong>Core Fields:</strong>
+• work_order_number (VARCHAR(50), UNIQUE)
+• priority (ENUM: low, medium, high, emergency)
+• status (ENUM: pending, assigned, in_progress, quality_check, completed, on_hold, cancelled)
+• estimated_start, actual_start (TIMESTAMP)
+• estimated_completion, actual_completion (TIMESTAMP)
+• estimated_hours, actual_hours (DECIMAL(4,2))
+• description, completion_notes (TEXT)
+• quality_check_passed (TINYINT(1))
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment System Tables -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0">Payment System Tables</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="table-schema">
+                                        <div class="table-name">payment_obligations</div>
+                                        <div class="column-list">
+<strong>Primary Key:</strong> obligation_id (INT, AUTO_INCREMENT)
+<strong>Foreign Keys:</strong>
+• user_id (FK to users)
+• membership_id (FK to hmo_memberships)
+• service_history_id (FK to service_history)
+<strong>Core Fields:</strong>
+• obligation_type (ENUM: membership_fee, service_payment, deductible, penalty)
+• description (VARCHAR(255))
+• amount (DECIMAL(10,2))
+• due_date (DATE)
+• status (ENUM: pending, paid, overdue, cancelled)
+• created_date, paid_date (TIMESTAMP)
+• notes (TEXT)
+
+<strong>Purpose:</strong> Track all payment requirements
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="table-schema">
+                                        <div class="table-name">payment_proofs</div>
+                                        <div class="column-list">
+<strong>Primary Key:</strong> proof_id (INT, AUTO_INCREMENT)
+<strong>Foreign Keys:</strong>
+• obligation_id (FK to payment_obligations)
+• user_id (FK to users)
+• reviewed_by (FK to users)
+<strong>Core Fields:</strong>
+• payment_method (ENUM: cash, card, bank_transfer, check, digital_wallet, gcash, paymaya, credit_card, debit_card, online_banking)
+• payment_date (DATE)
+• amount_paid (DECIMAL(10,2))
+• reference_number (VARCHAR(100))
+• proof_file_path, proof_file_name (VARCHAR(255))
+• status (ENUM: submitted, under_review, approved, rejected)
+• submitted_date, reviewed_date (TIMESTAMP)
+• rejection_reason, notes (TEXT)
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="table-schema">
+                                        <div class="table-name">payments</div>
+                                        <div class="column-list">
+<strong>Primary Key:</strong> payment_id (INT, AUTO_INCREMENT)
+<strong>Foreign Keys:</strong>
+• service_history_id (FK to service_history)
+• membership_id (FK to hmo_memberships)
+• processed_by (FK to users)
+<strong>Core Fields:</strong>
+• payment_type (ENUM: service, membership_fee, deductible, additional)
+• payment_reference (VARCHAR(100), UNIQUE)
+• payment_date (TIMESTAMP)
+• amount (DECIMAL(10,2))
+• payment_method (ENUM: same as payment_proofs)
+• status (ENUM: pending, processing, successful, failed, cancelled, refunded)
+• transaction_id (VARCHAR(255))
+• gateway_response (TEXT)
+• refund_amount, refund_date (DECIMAL(10,2), TIMESTAMP)
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="table-schema">
+                                        <div class="table-name">service_history</div>
+                                        <div class="column-list">
+<strong>Primary Key:</strong> service_history_id (INT, AUTO_INCREMENT)
+<strong>Foreign Keys:</strong>
+• customer_vehicle_id (FK to customer_vehicles)
+• membership_id (FK to hmo_memberships)
+• service_id (FK to services)
+• technician_id (FK to users)
+<strong>Financial Fields:</strong>
+• total_amount, hmo_covered_amount (DECIMAL(10,2))
+• customer_paid_amount, deductible_applied (DECIMAL(10,2))
+• labor_cost, parts_cost, tax_amount (DECIMAL(10,2))
+• discount_amount (DECIMAL(10,2))
+<strong>Status Fields:</strong>
+• payment_status (ENUM: pending, partial, paid, failed, refunded, hmo_covered)
+• service_status (ENUM: scheduled, in_progress, completed, cancelled)
+• coverage_status (ENUM: covered, not_covered, partial_coverage, deductible_only)
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Table Relationships -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Database Relationships & Data Flow</h5>
+                        </div>
+                        <div class="card-body">
+                            <style>
+                                .tree {
+                                    font-family: 'Courier New', monospace;
+                                    font-size: 14px;
+                                    line-height: 1.6;
+                                    background: #f8f9fa;
+                                    padding: 20px;
+                                    border-radius: 8px;
+                                    border: 1px solid #dee2e6;
+                                    overflow-x: auto;
+                                }
+                                .tree-node {
+                                    margin: 2px 0;
+                                    white-space: nowrap;
+                                }
+                                .tree-root { color: #e74c3c; font-weight: bold; }
+                                .tree-level-1 { color: #3498db; font-weight: bold; margin-left: 20px; }
+                                .tree-level-2 { color: #27ae60; margin-left: 40px; }
+                                .tree-level-3 { color: #f39c12; margin-left: 60px; }
+                                .tree-level-4 { color: #9b59b6; margin-left: 80px; }
+                                .tree-level-5 { color: #34495e; margin-left: 100px; }
+                                .tree-connector { color: #7f8c8d; }
+                            </style>
+                            
+                            <div class="tree">
+                                <div class="tree-node tree-root">
+                                    <span class="tree-connector">📊</span> <strong>users</strong> (authentication & user management)
+                                </div>
+                                <div class="tree-node tree-level-1">
+                                    <span class="tree-connector">├──</span> <strong>customer_vehicles</strong> (vehicle ownership)
+                                </div>
+                                <div class="tree-node tree-level-2">
+                                    <span class="tree-connector">│&nbsp;&nbsp;&nbsp;├──</span> <strong>vehicle_types</strong> (specifications & models)
+                                </div>
+                                <div class="tree-node tree-level-3">
+                                    <span class="tree-connector">│&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├──</span> <strong>hmo_fee_schedules</strong> (pricing by vehicle type)
+                                </div>
+                                <div class="tree-node tree-level-3">
+                                    <span class="tree-connector">│&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└──</span> <strong>vehicle_service_requirements</strong> (maintenance schedules)
+                                </div>
+                                <div class="tree-node tree-level-4">
+                                    <span class="tree-connector">│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└──</span> <strong>services</strong> (service catalog)
+                                </div>
+                                <div class="tree-node tree-level-5">
+                                    <span class="tree-connector">│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└──</span> <strong>hmo_service_entitlements</strong> (coverage definitions)
+                                </div>
+                                <div class="tree-node tree-level-2">
+                                    <span class="tree-connector">│&nbsp;&nbsp;&nbsp;├──</span> <strong>hmo_enrollments</strong> (HMO applications)
+                                </div>
+                                <div class="tree-node tree-level-3">
+                                    <span class="tree-connector">│&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├──</span> <strong>vehicle_inspections</strong> (condition assessment)
+                                </div>
+                                <div class="tree-node tree-level-3">
+                                    <span class="tree-connector">│&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└──</span> <strong>hmo_memberships</strong> (active coverage)
+                                </div>
+                                <div class="tree-node tree-level-4">
+                                    <span class="tree-connector">│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├──</span> <strong>payment_obligations</strong> (payment requirements)
+                                </div>
+                                <div class="tree-node tree-level-5">
+                                    <span class="tree-connector">│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├──</span> <strong>payment_proofs</strong> (customer submissions)
+                                </div>
+                                <div class="tree-node tree-level-5">
+                                    <span class="tree-connector">│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└──</span> <strong>payments</strong> (approved payments)
+                                </div>
+                                <div class="tree-node tree-level-4">
+                                    <span class="tree-connector">│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└──</span> <strong>membership_renewals</strong> (renewal tracking)
+                                </div>
+                                <div class="tree-node tree-level-2">
+                                    <span class="tree-connector">│&nbsp;&nbsp;&nbsp;├──</span> <strong>appointments</strong> (service bookings)
+                                </div>
+                                <div class="tree-node tree-level-3">
+                                    <span class="tree-connector">│&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└──</span> <strong>work_orders</strong> (service execution)
+                                </div>
+                                <div class="tree-node tree-level-4">
+                                    <span class="tree-connector">│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├──</span> <strong>work_order_parts</strong> (parts usage)
+                                </div>
+                                <div class="tree-node tree-level-5">
+                                    <span class="tree-connector">│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└──</span> <strong>parts_inventory</strong> (parts catalog)
+                                </div>
+                                <div class="tree-node tree-level-5">
+                                    <span class="tree-connector">│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└──</span> <strong>suppliers</strong> (supplier management)
+                                </div>
+                                <div class="tree-node tree-level-4">
+                                    <span class="tree-connector">│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└──</span> <strong>service_history</strong> (completed services)
+                                </div>
+                                <div class="tree-node tree-level-5">
+                                    <span class="tree-connector">│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└──</span> <strong>annual_reports</strong> (yearly summaries)
+                                </div>
+                                <div class="tree-node tree-level-2">
+                                    <span class="tree-connector">│&nbsp;&nbsp;&nbsp;└──</span> <strong>odometer_updates</strong> (mileage tracking)
+                                </div>
+                                <div class="tree-node tree-level-1">
+                                    <span class="tree-connector">├──</span> <strong>member_feedback</strong> (testimonials & complaints)
+                                </div>
+                                <div class="tree-node tree-level-1">
+                                    <span class="tree-connector">├──</span> <strong>content_pages</strong> (CMS content)
+                                </div>
+                                <div class="tree-node tree-level-1">
+                                    <span class="tree-connector">├──</span> <strong>notifications</strong> (system alerts)
+                                </div>
+                                <div class="tree-node tree-level-1">
+                                    <span class="tree-connector">└──</span> <strong>audit_trail</strong> (change tracking)
+                                </div>
+                            </div>
+            
+            <div class="mt-4">
+                <h6 class="text-primary">Key Relationships:</h6>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-arrow-right text-primary me-2"></i><strong>Users → Vehicles:</strong> 1:N (One user, multiple vehicles)</li>
+                            <li><i class="bi bi-arrow-right text-success me-2"></i><strong>Vehicle → Membership:</strong> 1:1 (One active membership per vehicle)</li>
+                            <li><i class="bi bi-arrow-right text-info me-2"></i><strong>Membership → Obligations:</strong> 1:N (Multiple payment obligations)</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-arrow-right text-warning me-2"></i><strong>Services ↔ Vehicle Types:</strong> N:N (Many-to-many via requirements)</li>
+                            <li><i class="bi bi-arrow-right text-danger me-2"></i><strong>Work Orders → Parts:</strong> 1:N (Multiple parts per work order)</li>
+                            <li><i class="bi bi-arrow-right text-secondary me-2"></i><strong>Vehicle → Service History:</strong> 1:N (All completed services)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-4">
+                <h6 class="text-primary">Critical Business Rules:</h6>
+                <ul>
+                    <li><strong>HMO Coverage:</strong> Labor costs covered at 85%, parts always 100% customer responsibility</li>
+                    <li><strong>Payment Obligations:</strong> Created automatically upon enrollment submission</li>
+                    <li><strong>Service Due Calculation:</strong> Based on both time (months) and mileage (kilometers)</li>
+                    <li><strong>Membership Status:</strong> Active memberships required for HMO coverage</li>
+                    <li><strong>Vehicle Inspection:</strong> Required before membership activation</li>
+                    <li><strong>Work Order Flow:</strong> Appointment → Work Order → Service History → Payment</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5 class="text-white mb-3">Car Maintenance HMO System</h5>
+                    <p class="text-light">Comprehensive Flask-based solution for managing vehicle maintenance HMO services with complete customer lifecycle management.</p>
+                </div>
+                <div class="col-md-6">
+                    <h6 class="text-white mb-3">Technical Specifications</h6>
+                    <ul class="list-unstyled text-light">
+                        <li><i class="bi bi-check text-success me-2"></i>Flask Backend (Python)</li>
+                        <li><i class="bi bi-check text-success me-2"></i>MySQL Database (Docker)</li>
+                        <li><i class="bi bi-check text-success me-2"></i>JWT Authentication</li>
+                        <li><i class="bi bi-check text-success me-2"></i>Role-based Access Control</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.2);">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="text-light mb-0">&copy; 2025 Car Maintenance HMO System. Technical Documentation.</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p class="text-light mb-0">Last Updated: December 16, 2025</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        // Function to toggle API endpoints visibility
+        function toggleEndpoints(moduleId) {
+            const endpoints = document.getElementById(moduleId + '-endpoints');
+            if (endpoints.style.display === 'none') {
+                endpoints.style.display = 'block';
+            } else {
+                endpoints.style.display = 'none';
+            }
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Update active navigation link on scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.sidebar .nav-link, .navbar .nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 150;
+                if (window.pageYOffset >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Add fade-in animation to cards on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards and workflow steps
+        document.querySelectorAll('.card, .workflow-step').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Initialize tooltips
+        const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        const tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+
+        // Set initial active state
+        document.addEventListener('DOMContentLoaded', function() {
+            const firstNavLink = document.querySelector('.sidebar .nav-link');
+            if (firstNavLink) {
+                firstNavLink.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
